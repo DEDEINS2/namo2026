@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você ♥</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div class="preloader" id="preloader">
+    <svg class="pl-heart" viewBox="0 0 100 92">
+      <path class="pl-path" d="M50 86 C50 86 4 54 4 27 C4 13 14 3 28 3 C38 3 46 10 50 18 C54 10 62 3 72 3 C86 3 96 13 96 27 C96 54 50 86 50 86 Z"/>
+    </svg>
+    <p class="pl-label">carregando</p>
+    <div class="pl-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <button class="lb-close" id="lbClose" aria-label="Fechar">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Próxima">›</button>
+    <div class="lb-inner">
+      <div class="lb-img-wrap" id="lbImgWrap">
+        <img class="lb-img" id="lbImg" src="" alt="" />
+      </div>
+    </div>
+    <div class="lb-dots" id="lbDots"></div>
+  </div>
+
+  <!-- ═══ CURSOR ═══ -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══ CANVAS ═══ -->
+  <canvas class="canvas-bg" id="canvas"></canvas>
+
+  <!-- ═══ PLAYER DE MÚSICA ═══ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicBtn" aria-label="Tocar música">
+      <div class="mb-rings"><span></span><span></span><span></span></div>
+      <span class="mb-icon" id="mbIcon">♪</span>
+    </button>
+    <span class="music-label" id="musicLabel">música</span>
+    <audio id="bgAudio" src="amor_e_fe.mp3" loop preload="none"></audio>
+  </div>
+
+  <!-- ════════════════════════════
+       HERO
+       ════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-gradient"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-rays" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-orb" aria-hidden="true"></div>
+    <div class="hero-deco hero-deco--l"  aria-hidden="true">🌹</div>
+    <div class="hero-deco hero-deco--r"  aria-hidden="true">🌹</div>
+    <div class="hero-deco hero-deco--bl" aria-hidden="true">🌸</div>
+    <div class="hero-deco hero-deco--tr" aria-hidden="true">🌸</div>
+    <div class="hero-content" id="heroContent">
+      <p class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>12 de Junho · 2026</span>
+        <span class="eyebrow-line"></span>
+      </p>
+      <h1 class="hero-title">
+        <span class="ht-small">Feliz Dia dos</span>
+        <span class="ht-big">Namorados</span>
+      </h1>
+      <p class="hero-tagline">Uma declaração para o amor da minha vida</p>
+      <div class="hero-divider"><span>❤</span></div>
+    </div>
+    <div class="scroll-hint" id="scrollHint">
+      <div class="sh-line"></div>
+      <span class="sh-text">scroll</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       INTRO
+       ════════════════════════════ -->
+  <section class="section intro-section">
+    <div class="container">
+      <p class="eyebrow reveal">Nossa história</p>
+      <h2 class="section-heading reveal">
+        Desde o primeiro olhar,<br /><em>tudo mudou</em>
+      </h2>
+      <p class="section-body reveal">
+        Existem histórias que começam com um sorriso e nunca mais terminam.<br />
+        A nossa é assim — e eu a escolheria mil vezes.
+      </p>
+      <div class="gold-line reveal"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       GALERIA 1
+       ════════════════════════════ -->
+  <section class="gallery-section gal-dark">
+    <div class="g-wrap">
+      <div class="g-tag reveal"><span>📷 nossas memórias</span></div>
+      <div class="g1-grid">
+
+        <div class="pc pc-tall reveal"
+             data-src="nossos_momentos.jpeg"
+             data-title="Nossos momentos">
+          <img class="pc-img show" src="nossos_momentos.jpeg" alt="Nossos momentos" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="g1-stack">
+          <div class="pc reveal"
+               data-src="nosso_passeio.jpeg"
+               data-title="Nosso passeio">
+            <img class="pc-img show" src="nosso_passeio.jpeg" alt="Nosso passeio" />
+            <div class="pc-glow"></div>
+            <div class="pc-hover-hint"><span>ver foto</span></div>
+          </div>
+          <div class="pc reveal"
+               data-src="nosso_jantar.jpg"
+               data-title="Nosso jantar">
+            <img class="pc-img show" src="nosso_jantar.jpg" alt="Nosso jantar" />
+            <div class="pc-glow"></div>
+            <div class="pc-hover-hint"><span>ver foto</span></div>
+          </div>
+        </div>
+
+        <div class="pc pc-tall reveal"
+             data-src="nos_dois.jpg"
+             data-title="Nós dois juntos">
+          <img class="pc-img show" src="nos_dois.jpg" alt="Nós dois juntos" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       CITAÇÃO
+       ════════════════════════════ -->
+  <section class="quote-section">
+    <div class="qs-bg-word" aria-hidden="true">amor</div>
+    <div class="qs-inner">
+      <span class="qs-mark" aria-hidden="true">"</span>
+      <blockquote class="qs-text reveal">
+        Você é a melhor parte<br />de todos os meus dias.
+      </blockquote>
+      <p class="qs-attr reveal">— com todo meu amor</p>
+      <div class="qs-heart reveal">❤</div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       GALERIA 2
+       ════════════════════════════ -->
+  <section class="gallery-section gal-light">
+    <div class="g-wrap">
+      <div class="g2-grid">
+
+        <div class="pc pc-wide reveal"
+             data-src="nossa_viagem.jpeg"
+             data-title="Nossa viagem inesquecível">
+          <img class="pc-img show" src="nossa_viagem.jpeg" alt="Nossa viagem inesquecível" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="pc reveal"
+             data-src="nossa_manha.jpeg"
+             data-title="Nossa manhã">
+          <img class="pc-img show" src="nossa_manha.jpeg" alt="Nossa manhã" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="pc reveal"
+             data-src="nossa_musica.jpeg"
+             data-title="Nossa música">
+          <img class="pc-img show" src="nossa_musica.jpeg" alt="Nossa música" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       RAZÕES
+       ════════════════════════════ -->
+  <section class="section reasons-section">
+    <div class="container">
+      <p class="eyebrow reveal">infinitos motivos</p>
+      <h2 class="section-heading reveal">Por que te amo</h2>
+      <div class="reasons-grid">
+        <div class="rc reveal" style="--d:0ms">
+          <span class="rc-ico">🌙</span>
+          <p>Pelo seu sorriso que ilumina qualquer lugar que você entra</p>
+        </div>
+        <div class="rc reveal" style="--d:80ms">
+          <span class="rc-ico">✨</span>
+          <p>Pela sua gargalhada que é o meu som favorito no mundo</p>
+        </div>
+        <div class="rc reveal" style="--d:160ms">
+          <span class="rc-ico">🌷</span>
+          <p>Pela sua gentileza genuína com tudo e com todos</p>
+        </div>
+        <div class="rc reveal" style="--d:240ms">
+          <span class="rc-ico">🔥</span>
+          <p>Por me fazer sentir em casa onde quer que você esteja</p>
+        </div>
+        <div class="rc reveal" style="--d:320ms">
+          <span class="rc-ico">🌟</span>
+          <p>Por ser exatamente quem você é, sem nunca fingir</p>
+        </div>
+        <div class="rc reveal" style="--d:400ms">
+          <span class="rc-ico">💫</span>
+          <p>Por escolher estar aqui, comigo, todos os dias</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       GALERIA 3 — tira
+       ════════════════════════════ -->
+  <section class="gallery-section gal-dark">
+    <div class="g-wrap">
+      <div class="g3-grid">
+
+        <div class="pc pc-sq reveal"
+             data-src="lembrancas_1.jpeg"
+             data-title="Lembranças">
+          <img class="pc-img show" src="lembrancas_1.jpeg" alt="Lembranças" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="pc pc-sq reveal"
+             data-src="lembrancas_2.jpg"
+             data-title="Lembranças">
+          <img class="pc-img show" src="lembrancas_2.jpg" alt="Lembranças" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="pc pc-sq reveal"
+             data-src="lembrancas_3.jpeg"
+             data-title="Lembranças">
+          <img class="pc-img show" src="lembrancas_3.jpeg" alt="Lembranças" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+        <div class="pc pc-sq reveal"
+             data-src="lembrancas_4.jpeg"
+             data-title="Lembranças">
+          <img class="pc-img show" src="lembrancas_4.jpeg" alt="Lembranças" />
+          <div class="pc-glow"></div>
+          <div class="pc-hover-hint"><span>ver foto</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       CARTA
+       ════════════════════════════ -->
+  <section class="section letter-section">
+    <div class="container">
+      <div class="letter-card reveal">
+        <div class="lc-header">
+          <span class="lc-tag">carta de amor</span>
+          <span class="lc-deco">❤ ❤ ❤</span>
+        </div>
+        <div class="lc-body">
+          <p class="lc-salutation">Meu amor,</p>
+          <p>Hoje é um dia especial, mas a verdade é que qualquer dia ao seu lado se torna especial. Eu poderia escrever mil textos e mesmo assim não conseguiria explicar o quanto você significa pra mim.</p>
+          <p>Quando te conheci você tinha apenas 15 anos e estava prestes a fazer 16. Naquela época eu não imaginava que encontraria a pessoa que mudaria minha vida para sempre. O tempo passou tão rápido que às vezes parece que foi ontem, mas hoje olho para trás e vejo quantas histórias construímos juntos.</p>
+          <p>Você esteve presente nos meus melhores momentos, me apoiou nos dias difíceis, comemorou minhas conquistas e segurou minha mão quando eu precisei. Cada sorriso seu, cada abraço, cada conversa e cada lembrança ficaram guardados no lugar mais especial do meu coração.</p>
+          <p>Eu amo seu jeito, amo sua companhia, amo seus sonhos e amo a forma como você faz os dias comuns se tornarem inesquecíveis. Você não é apenas a mulher que eu amo — você é minha melhor amiga, minha parceira e a pessoa com quem eu quero dividir cada conquista da minha vida.</p>
+          <p>Meu maior desejo é continuar vivendo tudo isso ao seu lado. Quero estar presente nos seus aniversários, nas suas realizações, nos seus sonhos e em cada novo capítulo da nossa história. Quero construir nosso futuro, nossa casa, nossa família e criar milhares de novas lembranças juntos.</p>
+          <p>Obrigado por ser exatamente quem você é. Obrigado por me escolher todos os dias. Obrigado por fazer parte da minha vida.</p>
+          <p><em>Se hoje eu pudesse fazer apenas um pedido, seria continuar ao seu lado por muitos e muitos anos — porque a melhor parte da minha vida sempre será você.</em></p>
+          <p class="lc-sign">Eu te amo muito neneim ❤️🥺<br />Com todo amor do mundo,<br />Seu neneim ❤️</p>
+        </div>
+        <div class="lc-seal">❤</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       FOTO FINAL
+       ════════════════════════════ -->
+  <section class="gallery-section gal-dark" style="padding-bottom: 0;">
+    <div class="g-wrap">
+      <div class="pc pc-hero reveal no-lightbox">
+        <img class="pc-img show" src="nossa_foto_especial.jpg" alt="Nossa foto especial" />
+        <div class="pc-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════
+       FOOTER
+       ════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-hearts" aria-hidden="true">❤ 💕 ❤</div>
+      <h2 class="footer-title">Feliz Dia dos Namorados</h2>
+      <p class="footer-sub">Feito com muito amor para você</p>
+      <p class="footer-date">12 de Junho · 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
